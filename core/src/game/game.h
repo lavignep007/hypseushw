@@ -261,6 +261,7 @@ class game
     bool is_overlay_size_dynamic(); // returns m_overlay_size_is_dynamic
 
     void enable_cheat();
+    void disable_hints();
     unsigned int get_disc_fpks(); // return # of frames per kilosecond (to avoid
                                   // using gp2x-unfriendly floats)
     //	double get_disc_fps();	// return FPS of the laserdisc
@@ -327,6 +328,7 @@ class game
     const char *m_sound_name[sound::MAX_NUM]; // names for each sound file
     const char *m_game_issues; // description of any issues the game has (NULL
                                // if no issues)
+    bool m_nohints_requested;
     bool m_cheat_requested;    // whether user has requested any cheats to be
                                // enabled
     bool m_crc_disabled;       // set to true to disable CRC check on ROM load

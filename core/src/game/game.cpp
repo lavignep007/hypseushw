@@ -112,6 +112,7 @@ game::game()
 
     m_num_sounds      = 0;
     m_cheat_requested = false;  // no cheats until specifically requested
+    m_nohints_requested = false;
     m_shortgamename   = "game"; // change this to match your game
 
     m_nvram_begin = NULL;
@@ -973,6 +974,7 @@ bool game::is_overlay_size_dynamic() { return m_overlay_size_is_dynamic; }
 // enables a cheat (any cheat) in the current game.  Unlimited lives is probably
 // the most common.
 void game::enable_cheat() { m_cheat_requested = true; }
+void game::disable_hints() { m_nohints_requested = true; }
 
 unsigned int game::get_disc_fpks() { return m_uDiscFPKS; }
 

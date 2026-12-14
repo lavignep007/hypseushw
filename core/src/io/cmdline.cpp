@@ -1091,6 +1091,8 @@ bool parse_cmd_line(int argc, char **argv)
                     printerror("Search Latency value cannot be negative!");
                     result = false;
                 }
+            } else if (strcasecmp(s, "-nohints") == 0) {
+                g_game->disable_hints();
             } else if (strcasecmp(s, "-cheat") == 0) {
                 g_game->enable_cheat(); // enable any cheat we have available :)
             }
