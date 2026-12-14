@@ -1370,7 +1370,11 @@ RETRO_API bool retro_load_game(const struct retro_game_info *game)
     // with FFmpeg.  VLDP logs which decoder each file gets.
     g_lr_vldp_hwdec = !cpu_fallback;
 
-    g_service_buttons = option_enabled("daphne_service_buttons", false);
+    const std::string content_name = lower(basename_of(game->path));
+    g_service_buttons = option_enabled("daphne_service_buttons", false)
+        || content_name == "dragon's lair ii.bat"
+        || content_name == "lair2.txt"
+        || content_name == "lair2.zip";
 
     static const struct retro_input_descriptor desc[] = {
         {0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_UP,     "Up"},
