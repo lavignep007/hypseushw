@@ -227,7 +227,7 @@ bool lr_gl_request(retro_environment_t environ_cb, lr_gl_log_fn log)
 #endif
     g_hw.context_reset      = context_reset;
     g_hw.context_destroy    = context_destroy;
-    g_hw.bottom_left_origin = true;
+    g_hw.bottom_left_origin = false;
     g_hw.depth              = false;
     g_hw.stencil            = false;
     return environ_cb(RETRO_ENVIRONMENT_SET_HW_RENDER, &g_hw);
